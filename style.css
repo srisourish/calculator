@@ -1,0 +1,99 @@
+/* ── Reset & Base ────────────────────────────────────── */
+/* Remove default browser spacing on every element */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* padding won't push elements outside their width */
+}
+
+body {
+  min-height: 100vh;              /* fill the full screen height */
+  display: flex;                  /* use flexbox to center the calc */
+  align-items: center;            /* center vertically */
+  justify-content: center;        /* center horizontally */
+  background: #0f0f0f;
+  font-family: 'SF Pro Display', 'Segoe UI', sans-serif;
+}
+
+/* ── Calculator Shell ────────────────────────────────── */
+.calculator {
+  width: 320px;
+  background: #1c1c1e;
+  border-radius: 28px;
+  overflow: hidden;              /* clips children to rounded corners */
+  box-shadow: 0 32px 80px rgba(0,0,0,0.6);
+}
+
+/* ── Display Area ────────────────────────────────────── */
+.display {
+  padding: 24px 24px 16px;
+  text-align: right;             /* numbers align to the right, like a real calc */
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;    /* push content to the bottom of display */
+}
+
+/* The small expression line (e.g. "24 + 8 =") */
+.expression {
+  font-size: 15px;
+  color: #888;
+  min-height: 20px;
+  margin-bottom: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The big current number */
+.result {
+  font-size: 52px;
+  font-weight: 300;              /* light weight looks elegant for large numbers */
+  color: #fff;
+  letter-spacing: -2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: font-size 0.1s;  /* shrinks font if number gets long */
+}
+
+/* ── Button Grid ─────────────────────────────────────── */
+.buttons {
+  display: grid;
+  /* 4 equal columns */
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;                      /* tiny gap between buttons = the dark border effect */
+  background: #000;             /* gap background shows through as grid lines */
+}
+
+/* ── Individual Button ───────────────────────────────── */
+.btn {
+  height: 78px;
+  font-size: 22px;
+  font-weight: 400;
+  border: none;                  /* remove default button border */
+  cursor: pointer;               /* show hand cursor on hover */
+  transition: filter 0.1s;     /* smooth brightness change on hover */
+  -webkit-tap-highlight-color: transparent; /* remove tap flash on mobile */
+}
+
+/* Hover makes any button slightly brighter */
+.btn:hover  { filter: brightness(1.15); }
+.btn:active { filter: brightness(0.85); } /* slightly darker when pressed */
+
+/* Number buttons — dark gray */
+.btn-num { background: #333335; color: #fff; }
+
+/* Operator buttons (+, -, ×, ÷) — orange */
+.btn-op  { background: #ff9f0a; color: #fff; }
+
+/* Clear button — medium gray */
+.btn-clear { background: #636366; color: #fff; }
+
+/* Equals button — orange (same as operators) */
+.btn-equals { background: #ff9f0a; color: #fff; }
+
+/* Span across 2 columns (used by AC and 0) */
+.span-two {
+  grid-column: span 2;           /* take up 2 grid columns instead of 1 */
+}
